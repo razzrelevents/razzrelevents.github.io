@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RAZZ Styling & Catering Services creates beautifully styled, thoughtfully served, and professionally managed events across Cebu.">
+  <meta name="theme-color" content="#171613">
+  <title>RAZZ Styling &amp; Catering Services | We Secure Events</title>
+  <style>
+    :root {
+      --ink: #171613;
+      --ink-soft: #454038;
+      --cream: #f5f0e8;
+      --cream-deep: #e9dfd1;
+      --paper: #fffdf8;
+      --gold: #b28a4d;
+      --gold-light: #d7bd8a;
+      --sage: #747365;
+      --line: rgba(23, 22, 19, .14);
+      --shadow: 0 24px 70px rgba(43, 34, 22, .14);
+      --radius-lg: 32px;
+      --radius-md: 20px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.nav-open { overflow: hidden; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      background: var(--paper);
+      color: var(--ink);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 100%;
+      color: var(--paper);
+    }
+    .nav-wrap {
+      width: min(1180px, calc(100% - 40px));
+      height: 104px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .45);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: .78rem;
+      letter-spacing: .05em;
+    }
+    .brand-name {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      line-height: 1;
+      letter-spacing: .13em;
+    }
+    .brand-subtitle {
+      display: block;
+      margin-top: 6px;
+      font-size: .62rem;
+      line-height: 1;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      opacity: .72;
+    }
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .desktop-nav a {
+      color: inherit;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .desktop-nav a:not(.nav-cta) { opacity: .78; }
+    .desktop-nav a:hover { opacity: 1; }
+    .nav-cta {
+      padding: 12px 18px;
+      border: 1px solid rgba(255, 255, 255, .45);
+      border-radius: 999px;
+    }
+    .menu-button {
+      display: none;
+      width: 45px;
+      height: 45px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 50%;
+      color: var(--paper);
+      background: transparent;
+    }
+    .menu-button span,
+    .menu-button::before,
+    .menu-button::after {
+      content: "";
+      display: block;
+      width: 17px;
+      height: 1px;
+      margin: 4px auto;
+      background: currentColor;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .menu-button[aria-expanded="true"] span { opacity: 0; }
+    .menu-button[aria-expanded="true"]::before { transform: translateY(5px) rotate(45deg); }
+    .menu-button[aria-expanded="true"]::after { transform: translateY(-5px) rotate(-45deg); }
+
+    .section { padding: 120px 0; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .display-title {
+      max-width: 760px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.7rem, 6.5vw, 5.5rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.3rem, 5vw, 4.5rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.04;
+    }
+    .section-intro {
+      max-width: 610px;
+      margin: 24px 0 0;
+      color: var(--ink-soft);
+      font-size: 1.04rem;
+    }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--gold-light); color: var(--ink); }
+    .button-dark { background: var(--ink); color: var(--paper); }
+    .button-outline { border-color: rgba(255, 255, 255, .45); color: var(--paper); }
+    .arrow { font-size: 1rem; transition: transform .18s ease; }
+    .button:hover .arrow { transform: translateX(3px); }
+
+    /* Section 1: Brand */
+    .hero {
+      position: relative;
+      min-height: 830px;
+      overflow: hidden;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 76% 34%, rgba(215, 189, 138, .17), transparent 22%),
+        linear-gradient(118deg, #121210 0%, #232018 58%, #30281e 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .24;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      min-height: 830px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 60px;
+      padding-top: 130px;
+      padding-bottom: 70px;
+    }
+    .hero-copy { padding-top: 30px; }
+    .hero .eyebrow { color: var(--gold-light); }
+    .hero .display-title em { color: var(--gold-light); font-weight: 400; }
+    .hero-text {
+      max-width: 610px;
+      margin: 28px 0 0;
+      color: rgba(255, 253, 248, .72);
+      font-size: 1.08rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin: 42px 0 0;
+      padding: 24px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, .14);
+      color: rgba(255, 255, 255, .62);
+      font-size: .74rem;
+      letter-spacing: .1em;
+      list-style: none;
+      text-transform: uppercase;
+    }
+    .hero-proof li { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-proof li::before { content: "✦"; color: var(--gold-light); font-size: .6rem; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 590px;
+      display: grid;
+      place-items: center;
+    }
+    .visual-arch {
+      position: relative;
+      width: min(100%, 430px);
+      height: 560px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .23);
+      border-radius: 220px 220px 18px 18px;
+      background:
+        radial-gradient(circle at 28% 28%, rgba(223, 195, 155, .28), transparent 19%),
+        linear-gradient(150deg, rgba(255,255,255,.1), rgba(255,255,255,.015));
+      box-shadow: inset 0 0 80px rgba(255,255,255,.035), 0 40px 80px rgba(0,0,0,.28);
+    }
+    .visual-arch::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 78px;
+      width: 244px;
+      height: 310px;
+      border: 1px solid rgba(215, 189, 138, .7);
+      border-bottom: 0;
+      border-radius: 122px 122px 0 0;
+      transform: translateX(-50%);
+    }
+    .visual-arch::after {
+      content: "WE SECURE\A EVENTS";
+      white-space: pre;
+      position: absolute;
+      left: 50%;
+      top: 250px;
+      width: 240px;
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      line-height: .95;
+      letter-spacing: .03em;
+      text-align: center;
+      transform: translateX(-50%);
+    }
+    .orb { position: absolute; border-radius: 50%; filter: saturate(.75); }
+    .orb-1 { width: 104px; height: 104px; top: 115px; right: -20px; background: #d8b986; }
+    .orb-2 { width: 72px; height: 72px; top: 188px; right: 42px; background: #7a6d59; }
+    .orb-3 { width: 138px; height: 138px; bottom: 26px; left: -45px; background: #d1c4aa; }
+    .orb-4 { width: 63px; height: 63px; bottom: 122px; left: 28px; background: #9c835d; }
+    .plinth {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      width: 165px;
+      height: 110px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.05);
+      transform: translateX(-50%);
+    }
+    .visual-caption {
+      position: absolute;
+      right: -16px;
+      bottom: 30px;
+      max-width: 190px;
+      padding: 16px 20px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(23,22,19,.78);
+      backdrop-filter: blur(10px);
+      color: rgba(255,255,255,.7);
+      font-family: var(--serif);
+      font-size: .94rem;
+      line-height: 1.35;
+    }
+
+    /* Section 2: Experiences + packages */
+    .experiences { background: var(--paper); }
+    .experience-head {
+      display: grid;
+      grid-template-columns: 1fr .78fr;
+      align-items: end;
+      gap: 80px;
+    }
+    .service-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 72px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .service-item { position: relative; padding: 42px 34px 42px 0; }
+    .service-item + .service-item { padding-left: 34px; border-left: 1px solid var(--line); }
+    .service-number { color: var(--gold); font-family: var(--serif); font-size: 1rem; }
+    .service-item h3 { margin: 22px 0 12px; font-family: var(--serif); font-size: 1.65rem; font-weight: 400; }
+    .service-item p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+
+    .package-panel {
+      margin-top: 88px;
+      padding: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--cream);
+      box-shadow: inset 0 0 0 1px rgba(23,22,19,.05);
+    }
+    .package-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+    .package-heading h3 { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; }
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.45);
+    }
+    .tab {
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: transparent;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] { color: var(--paper); background: var(--ink); }
+    .tab-panel[hidden] { display: none; }
+    .package-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .package-card {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,.62);
+    }
+    .package-card.featured { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+    .package-tag {
+      align-self: flex-start;
+      min-height: 26px;
+      padding: 5px 10px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      opacity: .65;
+      font-size: .6rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .package-card h4 { margin: 26px 0 8px; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; line-height: 1.05; }
+    .price { margin: 0; color: var(--gold); font-family: var(--serif); font-size: 1.5rem; }
+    .featured .price { color: var(--gold-light); }
+    .package-card ul { margin: 26px 0 32px; padding: 0; list-style: none; color: var(--ink-soft); font-size: .86rem; }
+    .featured ul { color: rgba(255,255,255,.68); }
+    .package-card li { position: relative; padding: 9px 0 9px 18px; border-bottom: 1px solid currentColor; border-color: rgba(23,22,19,.1); }
+    .featured li { border-color: rgba(255,255,255,.1); }
+    .package-card li::before { content: "·"; position: absolute; left: 0; color: var(--gold); font-weight: 900; }
+    .package-link { margin-top: auto; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+    .package-link span { color: var(--gold); }
+    .featured .package-link span { color: var(--gold-light); }
+    .package-note { margin: 22px 0 0; color: var(--ink-soft); font-size: .76rem; }
+
+    .process {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 80px;
+      margin-top: 96px;
+      padding-top: 84px;
+      border-top: 1px solid var(--line);
+    }
+    .process-title { position: sticky; top: 30px; align-self: start; }
+    .process-title h3 { margin: 0; font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 400; line-height: 1.05; }
+    .process-title p { margin: 20px 0 0; color: var(--ink-soft); }
+    .process-steps { counter-reset: step; }
+    .process-step {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 22px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .process-step::before {
+      content: "0" counter(step);
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.08rem;
+    }
+    .process-step h4 { margin: 0 0 7px; font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
+    .process-step p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+
+    /* Section 3: Portfolio + inquiry */
+    .portfolio {
+      color: var(--paper);
+      background: var(--ink);
+    }
+    .portfolio .eyebrow { color: var(--gold-light); }
+    .portfolio-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .portfolio-note {
+      max-width: 300px;
+      margin: 0;
+      color: rgba(255,255,255,.58);
+      font-size: .85rem;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr .85fr;
+      grid-template-rows: repeat(2, 330px);
+      gap: 14px;
+      margin-top: 56px;
+    }
+    .project {
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      align-items: end;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-md);
+      background: #2a2721;
+    }
+    .project:first-child { grid-row: 1 / 3; }
+    .project-art { position: absolute; inset: 0; overflow: hidden; }
+    .project-art::before,
+    .project-art::after { content: ""; position: absolute; }
+    .wedding-art {
+      background:
+        radial-gradient(circle at 70% 25%, rgba(227,201,161,.25), transparent 17%),
+        linear-gradient(145deg, #786e61, #2b2924 70%);
+    }
+    .wedding-art::before {
+      left: 18%; bottom: -8%; width: 65%; height: 84%;
+      border: 2px solid rgba(239,222,195,.65);
+      border-bottom: 0; border-radius: 50% 50% 0 0;
+    }
+    .wedding-art::after {
+      left: 32%; bottom: 0; width: 36%; height: 30%;
+      background: rgba(239,222,195,.12); border: 1px solid rgba(255,255,255,.2);
+    }
+    .birthday-art { background: linear-gradient(145deg, #c19b72, #6d594b); }
+    .birthday-art::before {
+      top: -30px; right: -20px; width: 220px; height: 220px; border-radius: 50%;
+      box-shadow: -90px 78px 0 #937565, -12px 130px 0 #d2bc9e, -150px 20px 0 #77665c;
+      background: #d7c2a8;
+    }
+    .birthday-art::after {
+      left: 12%; bottom: 0; width: 40%; height: 76%;
+      border: 2px solid rgba(255,255,255,.38); border-bottom: 0; border-radius: 50% 50% 0 0;
+    }
+    .corporate-art { background: linear-gradient(150deg, #31403d, #171c1b); }
+    .corporate-art::before {
+      inset: 18% 12%;
+      border: 1px solid rgba(215,189,138,.5);
+      box-shadow: inset 0 0 0 12px rgba(255,255,255,.025);
+    }
+    .corporate-art::after {
+      left: 50%; top: 50%; width: 70px; height: 70px;
+      border: 1px solid rgba(255,255,255,.5); border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .intimate-art { background: linear-gradient(145deg, #8b7962, #3a332b); }
+    .intimate-art::before {
+      left: 50%; bottom: -35px; width: 280px; height: 170px; border-radius: 50%;
+      background: rgba(239,222,195,.28); transform: translateX(-50%);
+    }
+    .intimate-art::after {
+      left: 50%; top: 12%; width: 1px; height: 55%;
+      background: rgba(255,255,255,.65);
+      box-shadow: -70px 15px 0 rgba(255,255,255,.45), 70px 15px 0 rgba(255,255,255,.45);
+    }
+    .project-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 80px 26px 24px;
+      background: linear-gradient(transparent, rgba(10,10,9,.85));
+    }
+    .project-kicker { color: var(--gold-light); font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; }
+    .project h3 { margin: 7px 0 0; font-family: var(--serif); font-size: 1.55rem; font-weight: 400; }
+    .project-placeholder {
+      position: absolute;
+      z-index: 2;
+      top: 16px;
+      left: 16px;
+      padding: 6px 9px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+      color: rgba(255,255,255,.66);
+      background: rgba(23,22,19,.35);
+      font-size: .55rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+    .testimonial {
+      max-width: 860px;
+      margin: 100px auto 0;
+      text-align: center;
+    }
+    .quote-mark { color: var(--gold-light); font-family: var(--serif); font-size: 4rem; line-height: .5; }
+    blockquote { margin: 28px 0 0; font-family: var(--serif); font-size: clamp(1.7rem, 3.5vw, 2.8rem); line-height: 1.25; }
+    .quote-source { margin: 24px 0 0; color: rgba(255,255,255,.55); font-size: .66rem; letter-spacing: .15em; text-transform: uppercase; }
+
+    .inquiry-card {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 60px;
+      margin-top: 110px;
+      padding: 68px;
+      border-radius: var(--radius-lg);
+      color: var(--ink);
+      background: var(--cream);
+    }
+    .inquiry-copy h3 { margin: 0; font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 400; line-height: 1.02; }
+    .inquiry-copy p { margin: 22px 0 0; color: var(--ink-soft); }
+    .contact-link {
+      display: inline-block;
+      margin-top: 28px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      text-decoration: none;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .field { display: grid; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    input, select, textarea {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(23,22,19,.28);
+      border-radius: 0;
+      padding: 12px 0;
+      color: var(--ink);
+      background: transparent;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 88px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px; }
+    .form-status { margin: 0; color: var(--sage); font-size: .78rem; }
+
+    .site-footer {
+      color: rgba(255,255,255,.6);
+      background: var(--ink);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 60px;
+      padding: 0 0 50px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .footer-brand { padding-top: 44px; }
+    .footer-brand .brand-name { color: var(--paper); }
+    .footer-meta { display: flex; justify-content: flex-end; gap: 50px; padding-top: 44px; }
+    .footer-meta p { max-width: 520px; margin: 0; font-size: .76rem; }
+    .footer-meta a { color: var(--paper); text-decoration: none; }
+    .mobile-cta { display: none; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .desktop-nav {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        opacity: 0;
+        visibility: hidden;
+        background: rgba(23,22,19,.98);
+        transition: opacity .2s ease, visibility .2s ease;
+      }
+      .desktop-nav.open { z-index: 15; opacity: 1; visibility: visible; }
+      .desktop-nav a { font-family: var(--serif); font-size: 1.7rem; text-transform: none; }
+      .desktop-nav .nav-cta { padding: 12px 24px; font-family: var(--sans); font-size: .72rem; text-transform: uppercase; }
+      .menu-button { position: relative; z-index: 25; display: block; }
+      .hero-inner { grid-template-columns: 1fr; padding-top: 145px; }
+      .hero-copy { padding-top: 10px; }
+      .hero-visual { min-height: 520px; }
+      .visual-arch { height: 500px; }
+      .experience-head { grid-template-columns: 1fr; gap: 20px; }
+      .package-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: 420px 300px 300px; }
+      .project:first-child { grid-column: 1 / -1; grid-row: auto; }
+      .inquiry-card { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-wrap, .container { width: min(100% - 28px, 1180px); }
+      .nav-wrap { height: 84px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-name { font-size: 1.12rem; }
+      .brand-subtitle { font-size: .52rem; }
+      .section { padding: 82px 0; }
+      .hero, .hero-inner { min-height: auto; }
+      .hero-inner { gap: 30px; padding-top: 120px; padding-bottom: 80px; }
+      .hero-text { font-size: .97rem; }
+      .hero-actions { align-items: stretch; }
+      .hero-actions .button { width: 100%; }
+      .hero-proof { display: grid; gap: 9px; }
+      .hero-visual { min-height: 420px; }
+      .visual-arch { height: 420px; width: min(92%, 350px); }
+      .visual-arch::before { width: 190px; height: 245px; bottom: 66px; }
+      .visual-arch::after { top: 193px; font-size: 1.8rem; }
+      .orb-1 { width: 82px; height: 82px; }
+      .orb-3 { width: 105px; height: 105px; }
+      .visual-caption { right: 0; bottom: 12px; font-size: .8rem; }
+      .service-strip { grid-template-columns: 1fr; margin-top: 50px; }
+      .service-item, .service-item + .service-item { padding: 28px 0; border-left: 0; }
+      .service-item + .service-item { border-top: 1px solid var(--line); }
+      .package-panel { margin-top: 58px; padding: 25px 18px; border-radius: 24px; }
+      .package-heading { align-items: start; flex-direction: column; }
+      .tabs { width: 100%; }
+      .tab { flex: 1; padding: 10px 8px; }
+      .package-grid { grid-template-columns: 1fr; }
+      .package-card { min-height: auto; }
+      .process { grid-template-columns: 1fr; gap: 40px; margin-top: 68px; padding-top: 60px; }
+      .process-title { position: static; }
+      .process-step { grid-template-columns: 42px 1fr; gap: 15px; }
+      .portfolio-head { align-items: start; flex-direction: column; }
+      .portfolio-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+      .project, .project:first-child { min-height: 350px; grid-column: auto; grid-row: auto; }
+      .testimonial { margin-top: 75px; }
+      .inquiry-card { margin-top: 82px; padding: 38px 22px; border-radius: 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .form-actions .button { width: 100%; }
+      .footer-inner { grid-template-columns: 1fr; gap: 10px; padding-bottom: 100px; }
+      .footer-meta { justify-content: flex-start; padding-top: 0; }
+      .mobile-cta {
+        position: fixed;
+        z-index: 30;
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+        display: flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        color: var(--ink);
+        background: var(--gold-light);
+        box-shadow: 0 14px 34px rgba(0,0,0,.25);
+        font-size: .74rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="RAZZ home">
+        <span class="brand-mark">R</span>
+        <span>
+          <span class="brand-name">RAZZ</span>
+          <span class="brand-subtitle">Styling &amp; Catering</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#experience">Experience</a>
+        <a href="#packages">Packages</a>
+        <a href="#portfolio">Portfolio</a>
+        <a class="nav-cta" href="#inquire">Request a quote</a>
+      </nav>
+
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Styling &amp; catering across Cebu</p>
+          <h1 class="display-title" id="hero-title">Beautifully styled. Thoughtfully served. <em>Secure from start to finish.</em></h1>
+          <p class="hero-text">RAZZ brings polished styling, generous food, and dependable event execution together—so you can be fully present for the moments that matter.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#inquire">Request a custom quote <span class="arrow">→</span></a>
+            <a class="button button-outline" href="#packages">Explore packages</a>
+          </div>
+
+          <ul class="hero-proof">
+            <li>Modern event styling</li>
+            <li>Full-service catering</li>
+            <li>Reliable coordination</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" role="img" aria-label="Abstract RAZZ event-stage concept illustration">
+          <div class="visual-arch">
+            <span class="orb orb-1"></span>
+            <span class="orb orb-2"></span>
+            <span class="orb orb-3"></span>
+            <span class="orb orb-4"></span>
+            <span class="plinth"></span>
+          </div>
+          <p class="visual-caption">One trusted team for the look, the food, and the flow of your celebration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experiences" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="experience-head reveal">
+          <div>
+            <p class="eyebrow">The RAZZ experience</p>
+            <h2 class="section-title" id="experience-title">One team. One vision. One celebration, beautifully secured.</h2>
+          </div>
+          <p class="section-intro">From the first design idea to the final guest served, every detail is handled with clarity, care, and professional coordination.</p>
+        </div>
+
+        <div class="service-strip reveal">
+          <article class="service-item">
+            <span class="service-number">01</span>
+            <h3>Event Styling</h3>
+            <p>Modern stages, backdrops, balloons, florals, tablescapes, entrances, and custom details shaped around your theme.</p>
+          </article>
+          <article class="service-item">
+            <span class="service-number">02</span>
+            <h3>Catering</h3>
+            <p>Comforting, crowd-pleasing menus with polished buffet presentation and attentive event service.</p>
+          </article>
+          <article class="service-item">
+            <span class="service-number">03</span>
+            <h3>All-In Events</h3>
+            <p>A coordinated experience combining styling, catering, suppliers, logistics, and on-the-day support.</p>
+          </article>
+        </div>
+
+        <div class="package-panel reveal" id="packages">
+          <div class="package-heading">
+            <div>
+              <p class="eyebrow">Choose your experience</p>
+              <h3>Packages made for real celebrations.</h3>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Package category">
+              <button class="tab" id="styling-tab" type="button" role="tab" aria-selected="true" aria-controls="styling-panel">Styling</button>
+              <button class="tab" id="catering-tab" type="button" role="tab" aria-selected="false" aria-controls="catering-panel">Catering</button>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="styling-panel" role="tabpanel" aria-labelledby="styling-tab">
+            <div class="package-grid">
+              <article class="package-card">
+                <span class="package-tag">Simple &amp; elegant</span>
+                <h4>Essential Stage</h4>
+                <p class="price">From ₱6,900</p>
+                <ul>
+                  <li>1–2 coordinated backdrops</li>
+                  <li>Existing theme or character design</li>
+                  <li>Celebrant name feature</li>
+                  <li>Stage setup and installation</li>
+                </ul>
+                <a class="package-link" href="#inquire">Ask about Essential <span>→</span></a>
+              </article>
+
+              <article class="package-card featured">
+                <span class="package-tag">Most requested</span>
+                <h4>Signature</h4>
+                <p class="price">Custom quotation</p>
+                <ul>
+                  <li>Statement stage styling</li>
+                  <li>Coordinated color story</li>
+                  <li>Personalized design details</li>
+                  <li>Upgraded styling elements</li>
+                </ul>
+                <a class="package-link" href="#inquire">Create your Signature event <span>→</span></a>
+              </article>
+
+              <article class="package-card">
+                <span class="package-tag">Elevated design</span>
+                <h4>Luxe</h4>
+                <p class="price">From ₱20,000</p>
+                <ul>
+                  <li>Premium stage composition</li>
+                  <li>Layered décor and florals</li>
+                  <li>Large-format visual impact</li>
+                  <li>Designed around your venue</li>
+                </ul>
+                <a class="package-link" href="#inquire">Ask about Luxe <span>→</span></a>
+              </article>
+
+              <article class="package-card">
+                <span class="package-tag">Fully tailored</span>
+                <h4>Bespoke</h4>
+                <p class="price">By quotation</p>
+                <ul>
+                  <li>Original event concept</li>
+                  <li>Custom fabrication</li>
+                  <li>Venue-wide styling options</li>
+                  <li>Mock-up to final installation</li>
+                </ul>
+                <a class="package-link" href="#inquire">Plan a Bespoke event <span>→</span></a>
+              </article>
+            </div>
+            <p class="package-note">Styling prices vary by theme, venue, dimensions, materials, location, and date availability. Final inclusions are confirmed in your proposal.</p>
+          </div>
+
+          <div class="tab-panel" id="catering-panel" role="tabpanel" aria-labelledby="catering-tab" hidden>
+            <div class="package-grid">
+              <article class="package-card">
+                <span class="package-tag">Everyday favorite</span>
+                <h4>Essential</h4>
+                <p class="price">₱330 / guest</p>
+                <ul>
+                  <li>1 pork or chicken dish</li>
+                  <li>1 pasta or noodle dish</li>
+                  <li>1 vegetable dish</li>
+                  <li>Dessert, rice, and drinks</li>
+                </ul>
+                <a class="package-link" href="#inquire">Ask about Essential <span>→</span></a>
+              </article>
+
+              <article class="package-card featured">
+                <span class="package-tag">Family celebrations</span>
+                <h4>Family</h4>
+                <p class="price">₱380 / guest</p>
+                <ul>
+                  <li>1 pork or seafood dish</li>
+                  <li>1 chicken dish</li>
+                  <li>Pasta or noodles + vegetable</li>
+                  <li>Dessert, rice, and drinks</li>
+                </ul>
+                <a class="package-link" href="#inquire">Choose the Family menu <span>→</span></a>
+              </article>
+
+              <article class="package-card">
+                <span class="package-tag">More variety</span>
+                <h4>Premium</h4>
+                <p class="price">₱450 / guest</p>
+                <ul>
+                  <li>2 pork or beef selections</li>
+                  <li>Chicken and seafood dishes</li>
+                  <li>Pasta or noodles + vegetable</li>
+                  <li>Dessert, rice, and drinks</li>
+                </ul>
+                <a class="package-link" href="#inquire">Ask about Premium <span>→</span></a>
+              </article>
+
+              <article class="package-card">
+                <span class="package-tag">Complete feast</span>
+                <h4>Grandeur</h4>
+                <p class="price">₱550 / guest</p>
+                <ul>
+                  <li>Pork, chicken, seafood, and beef</li>
+                  <li>1 pasta or noodle dish</li>
+                  <li>1 vegetable dish</li>
+                  <li>Dessert, rice, and drinks</li>
+                </ul>
+                <a class="package-link" href="#inquire">Build your Grandeur menu <span>→</span></a>
+              </article>
+            </div>
+            <p class="package-note">Rates may vary by guest count, menu selection, service area, staffing, and event requirements. Final inclusions are confirmed in your proposal.</p>
+          </div>
+        </div>
+
+        <section class="process reveal" aria-labelledby="process-title">
+          <div class="process-title">
+            <p class="eyebrow">Simple booking process</p>
+            <h3 id="process-title">From inquiry to event day.</h3>
+            <p>Clear steps, confirmed details, and one team guiding your celebration.</p>
+          </div>
+          <div class="process-steps">
+            <article class="process-step">
+              <div><h4>Tell us about your event</h4><p>Share the date, venue, guest count, theme, and services you need.</p></div>
+            </article>
+            <article class="process-step">
+              <div><h4>Receive your proposal</h4><p>We recommend the right package and prepare a clear quotation for review.</p></div>
+            </article>
+            <article class="process-step">
+              <div><h4>Reserve your date</h4><p>Confirm the booking form and required down payment to secure availability.</p></div>
+            </article>
+            <article class="process-step">
+              <div><h4>Finalize the details</h4><p>We lock in the styling mock-up, menu, timeline, suppliers, and event requirements.</p></div>
+            </article>
+            <article class="process-step">
+              <div><h4>Celebrate—we handle the rest</h4><p>Our team prepares, delivers, installs, serves, and coordinates the agreed experience.</p></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="portfolio-head reveal">
+          <div>
+            <p class="eyebrow">Portfolio</p>
+            <h2 class="section-title" id="portfolio-title">Celebrations with presence, warmth, and purpose.</h2>
+          </div>
+          <p class="portfolio-note">These concept panels mark where genuine RAZZ event photography should appear before the website is published.</p>
+        </div>
+
+        <div class="portfolio-grid reveal">
+          <article class="project">
+            <div class="project-art wedding-art"></div>
+            <span class="project-placeholder">Replace with RAZZ photo</span>
+            <div class="project-overlay"><span class="project-kicker">Elegant &amp; timeless</span><h3>Weddings</h3></div>
+          </article>
+          <article class="project">
+            <div class="project-art birthday-art"></div>
+            <span class="project-placeholder">Replace with RAZZ photo</span>
+            <div class="project-overlay"><span class="project-kicker">Personal &amp; joyful</span><h3>Birthdays &amp; Milestones</h3></div>
+          </article>
+          <article class="project">
+            <div class="project-art corporate-art"></div>
+            <span class="project-placeholder">Replace with RAZZ photo</span>
+            <div class="project-overlay"><span class="project-kicker">Polished &amp; professional</span><h3>Corporate Events</h3></div>
+          </article>
+          <article class="project">
+            <div class="project-art intimate-art"></div>
+            <span class="project-placeholder">Replace with RAZZ photo</span>
+            <div class="project-overlay"><span class="project-kicker">Warm &amp; meaningful</span><h3>Intimate Gatherings</h3></div>
+          </article>
+        </div>
+
+        <div class="testimonial reveal">
+          <div class="quote-mark">“</div>
+          <blockquote>Polite and professional, easy to transact with, on time, and no hassles at all. They deliver on their promise.</blockquote>
+          <p class="quote-source">Client feedback</p>
+        </div>
+
+        <div class="inquiry-card reveal" id="inquire">
+          <div class="inquiry-copy">
+            <p class="eyebrow">Start your celebration</p>
+            <h3>Let’s secure your event.</h3>
+            <p>Share the essentials and RAZZ can prepare the right package and quotation for your date.</p>
+            <a class="contact-link" href="tel:+639178788963">0917&nbsp;878&nbsp;8963</a>
+          </div>
+
+          <form id="inquiry-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+              </div>
+              <div class="field">
+                <label for="contact">Mobile number</label>
+                <input id="contact" name="contact" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required>
+              </div>
+              <div class="field">
+                <label for="date">Event date</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="guests">Estimated guests</label>
+                <input id="guests" name="guests" type="number" min="1" placeholder="e.g. 100" required>
+              </div>
+              <div class="field full">
+                <label for="service">What do you need?</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a service</option>
+                  <option>Event styling</option>
+                  <option>Catering</option>
+                  <option>All-in event package</option>
+                  <option>Corporate event</option>
+                  <option>Not sure—please recommend</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="details">Event details</label>
+                <textarea id="details" name="details" placeholder="Event type, venue, theme, menu preference, or special requests"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button button-dark" type="submit">Prepare my inquiry <span class="arrow">→</span></button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite">Your details stay on this device until you choose to send them.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">RAZZ</span>
+        <span class="brand-subtitle">We secure events.</span>
+      </div>
+      <div class="footer-meta">
+        <p>Serving Cordova, Lapu-Lapu, Cebu City, Mandaue, Talisay, Minglanilla, Consolacion, Compostela, and nearby Cebu areas.</p>
+        <p>© <span id="year">2026</span> RAZZ</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="mobile-cta" href="#inquire">Request a quote</a>
+
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const nav = document.querySelector('.desktop-nav');
+    const navLinks = nav.querySelectorAll('a');
+
+    function closeMenu() {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open menu');
+      nav.classList.remove('open');
+      document.body.classList.remove('nav-open');
+    }
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+      nav.classList.toggle('open', !isOpen);
+      document.body.classList.toggle('nav-open', !isOpen);
+    });
+    navLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(item => item.setAttribute('aria-selected', 'false'));
+        document.querySelectorAll('[role="tabpanel"]').forEach(panel => panel.hidden = true);
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      reveals.forEach(item => observer.observe(item));
+    } else {
+      reveals.forEach(item => item.classList.add('visible'));
+    }
+
+    const form = document.getElementById('inquiry-form');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const message = [
+        'Hello RAZZ! I would like to request a quotation.',
+        '',
+        `Name: ${data.get('name')}`,
+        `Mobile: ${data.get('contact')}`,
+        `Event date: ${data.get('date')}`,
+        `Estimated guests: ${data.get('guests')}`,
+        `Service: ${data.get('service')}`,
+        `Details: ${data.get('details') || 'To be discussed'}`
+      ].join('\n');
+
+      try {
+        await navigator.clipboard.writeText(message);
+        status.innerHTML = 'Inquiry copied. <a href="sms:+639178788963" style="color:#8b682f;font-weight:700">Send it to RAZZ by SMS</a> or call 0917 878 8963.';
+      } catch (error) {
+        status.textContent = 'Your inquiry is ready. Please call or text RAZZ at 0917 878 8963.';
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
