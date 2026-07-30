@@ -1131,30 +1131,53 @@
       reveals.forEach(item => item.classList.add('visible'));
     }
 
-    const form = document.getElementById('inquiry-form');
-    const status = document.getElementById('form-status');
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const message = [
-        'Hello RAZZ! I would like to request a quotation.',
-        '',
-        `Name: ${data.get('name')}`,
-        `Mobile: ${data.get('contact')}`,
-        `Event date: ${data.get('date')}`,
-        `Estimated guests: ${data.get('guests')}`,
-        `Service: ${data.get('service')}`,
-        `Details: ${data.get('details') || 'To be discussed'}`
-      ].join('\n');
+   const form = document.getElementById('inquiry-form');
+const status = document.getElementById('form-status');
+const button = form.querySelector('button[type="submit"]');
 
-      try {
-        await navigator.clipboard.writeText(message);
-        status.innerHTML = 'Inquiry copied. <a href="sms:+639178788963" style="color:#8b682f;font-weight:700">Send it to RAZZ by SMS</a> or call 0917 878 8963.';
-      } catch (error) {
-        status.textContent = 'Your inquiry is ready. Please call or text RAZZ at 0917 878 8963.';
-      }
+const ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbxJYOik6_xSCbt3qNFh1nyCQaQ-z5SGytrNrnhzrWM6UuOBD3OWg9jFYZaGhbNDddh7/exec';
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const data = new FormData(form);
+
+  if (!data.get('name') || !data.get('contact')) {
+    status.textContent = 'Please enter your name and mobile number.';
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = 'Sending your inquiry…';
+
+  const payload = {
+    name: data.get('name') || '',
+    mobile: data.get('contact') || '',
+    eventDate: data.get('date') || '',
+    guests: data.get('guests') || '',
+    service: data.get('service') || '',
+    details: data.get('details') || '',
+    company: ''
+  };
+
+  try {
+    await fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(payload)
     });
 
+    form.reset();
+    status.textContent =
+      'Thank you! Your inquiry has been sent to the RAZZ team.';
+  } catch (error) {
+    status.textContent =
+      'Unable to send. Please call or message RAZZ at 0917 878 8963.';
+  } finally {
+    button.disabled = false;
+  }
+});
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
